@@ -5,14 +5,16 @@ tanpa unduh, tanpa instal, tanpa daftar.
 
 ## ✨ Fitur
 
-- **15 game yang benar-benar bisa dimainkan** langsung di browser lewat iframe
+- **23 game yang benar-benar bisa dimainkan** langsung di browser lewat iframe
   (2048, Tetris, T-Rex Runner, Pac-Man, Snake, Floppy Bird, Hextris, HexGL,
-  Space Invaders, Catur Lichess, dan lainnya).
+  Space Invaders, Catur Lichess, dan lainnya) — **termasuk 8 game dari Yandex Games**
+  (BlockCraft, Friday Night Funkin', Obby with Friends, Supermarket Simulator, dll.)
+  dengan thumbnail resmi dari CDN Yandex dan penanda sumber di kartu.
 - **Billboard game unggulan** yang berganti otomatis + navigasi panah & titik indikator.
 - **Pencarian cepat** (tekan `/` untuk fokus) dengan hasil live.
 - **Tombol Acak 🎲** — biar dadu yang memilihkan game.
 - **Favorit & riwayat "Baru Dimainkan"** — tersimpan otomatis di `localStorage`.
-- **Halaman kategori**: Puzzle, Aksi, Balapan, Retro, Strategi.
+- **Halaman kategori**: Puzzle, Aksi, Balapan, Retro, Strategi, Simulasi.
 - **Blog gaming** — 7 artikel panjang berbahasa Indonesia (tips, panduan, kisah, rekomendasi)
   dengan penulis, tanggal, estimasi baca, internal link ke game terkait, dan navigasi
   artikel sebelum/berikutnya.

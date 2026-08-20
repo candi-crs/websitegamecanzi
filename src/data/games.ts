@@ -1,4 +1,4 @@
-export type CategoryId = "puzzle" | "aksi" | "balapan" | "retro" | "strategi";
+export type CategoryId = "puzzle" | "aksi" | "balapan" | "retro" | "strategi" | "simulasi";
 
 export type Motif =
   | "tiles"
@@ -23,7 +23,7 @@ export interface GameArt {
   ink: string;
   accent: string;
   pop?: string;
-  motif: Motif;
+  motif?: Motif;
   pattern: PatternKind;
 }
 
@@ -42,6 +42,8 @@ export interface Game {
   wide?: boolean;
   hot?: boolean;
   fresh?: boolean;
+  source?: "yandex";
+  coverUrl?: string;
   art: GameArt;
 }
 
@@ -58,6 +60,7 @@ export const CATEGORIES: Category[] = [
   { id: "balapan", label: "Balapan", color: "#54C6EB", desc: "Ngebut di lintasan darat sampai luar angkasa." },
   { id: "retro", label: "Retro", color: "#3DDC97", desc: "Klasik abadi dari era arcade dan Nokia." },
   { id: "strategi", label: "Strategi", color: "#F0A8FF", desc: "Adu pikiran langkah demi langkah." },
+  { id: "simulasi", label: "Simulasi", color: "#FF9E4F", desc: "Bangun, kelola, dan ciptakan duniamu sendiri." },
 ];
 
 export const GAMES: Game[] = [
@@ -270,6 +273,136 @@ export const GAMES: Game[] = [
     year: 2016,
     art: { bg: "#5D4037", bg2: "#4E352E", ink: "#2C1E19", accent: "#FFE0B2", motif: "rook", pattern: "stripes" },
   },
+
+  /* ---------- Yandex Games (dimuat dari yandex.com/games) ---------- */
+
+  {
+    id: "blockcraft",
+    title: "BlockCraft",
+    category: "simulasi",
+    tags: ["sandbox", "blok", "bangun", "kreasi", "yandex", "dunia terbuka"],
+    desc: "Dunia balok tanpa batas! Menambang, membangun rumah, menjinakkan hewan, dan membentuk duniamu sendiri — gabungan kreativitas dan petualangan yang bikin lupa waktu.",
+    how: ["Klik & seret untuk menambang dan memasang balok", "Jelajahi dunia yang dibuat acak setiap main", "Bangun apa pun — tidak ada aturan, tidak ada batas"],
+    url: "https://yandex.com/games/app/544718?lang=id",
+    plays: 5_600_000,
+    rating: 4.6,
+    year: 2023,
+    featured: true,
+    wide: true,
+    source: "yandex",
+    coverUrl: "https://avatars.mds.yandex.net/get-games/10152950/2a0000019f37d25f7f7eda25f34d753825e0/pjpg464x261",
+    art: { bg: "#5FA8D3", bg2: "#4E94BD", ink: "#1E3A52", accent: "#8BC34A", pattern: "check" },
+  },
+  {
+    id: "keyboard-escape-speed",
+    title: "Keyboard Escape: +1 Speed",
+    category: "aksi",
+    tags: ["keyboard", "lari", "refleks", "cepat", "yandex"],
+    desc: "Melarikan diri di atas keyboard raksasa dengan rintangan yang makin gila. Setiap detik kecepatanmu bertambah — seberapa jauh jarimu sanggup bertahan?",
+    how: ["Gunakan tombol panah untuk berpindah lajur", "Ambil bonus untuk memperlambat tempo", "Satu sentuhan rintangan = mulai dari awal"],
+    url: "https://yandex.com/games/app/538799?lang=id",
+    plays: 3_800_000,
+    rating: 4.7,
+    year: 2024,
+    fresh: true,
+    source: "yandex",
+    coverUrl: "https://avatars.mds.yandex.net/get-games/12797757/2a0000019f084d29a6e023a5d8fc199c27a3/pjpg464x261",
+    art: { bg: "#2B2D42", bg2: "#20223A", ink: "#12131F", accent: "#EF233C", pop: "#EEF0F2", pattern: "stripes" },
+  },
+  {
+    id: "obby-with-friends",
+    title: "Obby with Friends Online",
+    category: "aksi",
+    tags: ["obby", "parkour", "online", "bareng teman", "yandex"],
+    desc: "Lompati rintangan parkour bareng pemain lain dari seluruh dunia. Saling salip, kejar-kejaran, dan jadilah yang pertama menginjak garis finis!",
+    how: ["WASD / panah untuk bergerak dan melompat", "Main bersama pemain lain secara real-time", "Selesaikan tiap stage untuk membuka stage baru"],
+    url: "https://yandex.com/games/app/428186?lang=id",
+    plays: 4_900_000,
+    rating: 4.6,
+    year: 2023,
+    hot: true,
+    source: "yandex",
+    coverUrl: "https://avatars.mds.yandex.net/get-games/1881364/2a0000019e5bac961c1d4e92fda27a244d06/pjpg464x261",
+    art: { bg: "#FF9770", bg2: "#EF8354", ink: "#6B2F14", accent: "#4F9D69", pattern: "zig" },
+  },
+  {
+    id: "squishy-merge",
+    title: "Squishy Merge: Dumplings",
+    category: "puzzle",
+    tags: ["merge", "gabungkan", "lucu", "santai", "yandex"],
+    desc: "Jatuhkan, gabungkan, dan besarkan makanan-makanan menggemaskan. Kelihatannya sederhana di awal, tapi papan yang penuh menuntut strategi yang tajam!",
+    how: ["Klik untuk menjatuhkan makanan ke wadah", "Dua makanan sama yang bersentuhan akan bergabung", "Jangan biarkan tumpukan melewati garis atas"],
+    url: "https://yandex.com/games/app/550787?lang=id",
+    plays: 2_900_000,
+    rating: 4.6,
+    year: 2024,
+    fresh: true,
+    source: "yandex",
+    coverUrl: "https://avatars.mds.yandex.net/get-games/10152950/2a000001a01a5db038925f387319ccac610d/pjpg464x261",
+    art: { bg: "#F9C74F", bg2: "#F3B13A", ink: "#7A5502", accent: "#FFF3E2", pattern: "dots" },
+  },
+  {
+    id: "thief-puzzle",
+    title: "Thief Puzzle",
+    category: "puzzle",
+    tags: ["maling", "logika", "teka-teki", "kocak", "yandex"],
+    desc: "Bantu si maling kocak mengambil harta tanpa ketahuan! Tarik, geser, dan pikirkan urutan gerakan yang tepat — satu kesalahan dan alarm berbunyi.",
+    how: ["Seret objek untuk memanipulasi level", "Rencanakan urutan gerakan sebelum bertindak", "Ribuan level dengan kejutan di setiap sudut"],
+    url: "https://yandex.com/games/app/375449?lang=id",
+    plays: 2_200_000,
+    rating: 4.3,
+    year: 2022,
+    source: "yandex",
+    coverUrl: "https://avatars.mds.yandex.net/get-games/6238841/2a00000192c4293b6b199fdcd2973de7a46c/pjpg464x261",
+    art: { bg: "#355070", bg2: "#2C4260", ink: "#182537", accent: "#E56B6F", pattern: "stripes" },
+  },
+  {
+    id: "friday-night-funkin",
+    title: "Friday Night Funkin'",
+    category: "aksi",
+    tags: ["musik", "ritme", "rap", "viral", "yandex"],
+    desc: "Battle rap paling viral sejagat! Ikuti irama, tekan panah dengan presisi, dan kalahkan semua lawan Boyfriend satu per satu — dari mantan pacar sampai monster.",
+    how: ["Tekan panah sesuai nada yang datang", "Jaga combo agar skor terus melesat", "Tiap minggu menghadirkan lawan dan lagu baru"],
+    url: "https://yandex.com/games/app/165389?lang=id",
+    plays: 13_700_000,
+    rating: 4.5,
+    year: 2021,
+    hot: true,
+    source: "yandex",
+    coverUrl: "https://avatars.mds.yandex.net/get-games/12797757/2a00000199345a45be06571e682266fcc636/pjpg464x261",
+    art: { bg: "#59B9EA", bg2: "#49A6D8", ink: "#153B57", accent: "#FF5D8F", pop: "#B9F3FF", pattern: "zig" },
+  },
+  {
+    id: "supermarket-sim",
+    title: "Supermarket Simulator",
+    category: "simulasi",
+    tags: ["toko", "manajemen", "bisnis", "simulator", "yandex"],
+    desc: "Kelola supermarket di tengah gurun! Stok rak, atur harga, layani pelanggan yang mengantre, dan ubah toko kecil menjadi bisnis raksasa.",
+    how: ["Pesan stok dan susun barang di rak", "Tentukan sendiri harga jual tiap barang", "Upgrade toko agar muat lebih banyak pelanggan"],
+    url: "https://yandex.com/games/app/360525?lang=id",
+    plays: 3_100_000,
+    rating: 4.5,
+    year: 2024,
+    source: "yandex",
+    coverUrl: "https://avatars.mds.yandex.net/get-games/18762293/2a0000019bb8f8e1b59938653f498f5cf774/pjpg464x261",
+    art: { bg: "#E9B44C", bg2: "#D9A53F", ink: "#6B4A0F", accent: "#2A9D8F", pattern: "check" },
+  },
+  {
+    id: "meccha-chameleon",
+    title: "Meccha Chameleon Online",
+    category: "aksi",
+    tags: ["multiplayer", "online", "lucu", "kompetisi", "yandex"],
+    desc: "Kadal imut, kompetisi sengit! Adu cepat mengumpulkan buah melawan pemain lain secara online. Kecil-kecil cabe rawit — yang lincah yang menang.",
+    how: ["Arahkan dengan mouse atau sentuhan", "Makan buah untuk tumbuh lebih besar", "Hindari tabrakan dengan pemain lain"],
+    url: "https://yandex.com/games/app/553403?lang=id",
+    plays: 1_800_000,
+    rating: 4.5,
+    year: 2024,
+    fresh: true,
+    source: "yandex",
+    coverUrl: "https://avatars.mds.yandex.net/get-games/15351989/2a0000019f8abce41fc7287595396b1bcedc/pjpg464x261",
+    art: { bg: "#7CB518", bg2: "#6AA30F", ink: "#2E4A04", accent: "#FFE066", pattern: "dots" },
+  },
 ];
 
 export const getGame = (id: string): Game | undefined => GAMES.find((g) => g.id === id);
@@ -286,7 +419,11 @@ export const searchGames = (q: string): Game[] => {
   const s = q.trim().toLowerCase();
   if (!s) return [];
   return GAMES.filter(
-    (g) => g.title.toLowerCase().includes(s) || g.tags.some((t) => t.includes(s)) || catById(g.category).label.toLowerCase().includes(s),
+    (g) =>
+      g.title.toLowerCase().includes(s) ||
+      g.tags.some((t) => t.includes(s)) ||
+      catById(g.category).label.toLowerCase().includes(s) ||
+      (g.source === "yandex" && "yandex games".includes(s)),
   );
 };
 

@@ -2,7 +2,7 @@ import type { Game } from "../data/games";
 import { formatPlays } from "../data/games";
 import GameThumb from "./GameThumb";
 import Reveal from "./Reveal";
-import { IconFlame, IconHeart, IconPlay, IconSparkle, IconStar } from "./Icons";
+import { IconFlame, IconHeart, IconPlay, IconSparkle, IconStar, IconYandex } from "./Icons";
 
 export function GameCard({ game, fav, onToggleFav }: { game: Game; fav: boolean; onToggleFav: (g: Game) => void }) {
   return (
@@ -22,6 +22,11 @@ export function GameCard({ game, fav, onToggleFav }: { game: Game; fav: boolean;
         {game.fresh && (
           <span className="absolute left-2.5 top-2.5 z-10 flex items-center gap-1 rounded-full bg-mint px-2.5 py-1 font-display text-[11px] font-bold text-night">
             <IconSparkle size={12} /> Baru
+          </span>
+        )}
+        {game.source === "yandex" && (
+          <span className="absolute bottom-2.5 left-2.5 z-10 flex items-center gap-1 rounded-full bg-night/70 px-2.5 py-1 font-display text-[10px] font-bold text-sun backdrop-blur-sm">
+            <IconYandex size={12} /> Yandex Games
           </span>
         )}
 

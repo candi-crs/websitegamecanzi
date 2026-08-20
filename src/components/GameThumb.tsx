@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 import type { Game, GameArt } from "../data/games";
 
 /* Thumbnail art digambar penuh sebagai SVG — satu arah gaya: flat, tebal, playful. */
@@ -305,6 +305,7 @@ function Motif({ g }: { g: Game }) {
 export default function GameThumb({ game, className }: { game: Game; className?: string }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const pid = `pat${uid}`;
+  const [coverErr, setCoverErr] = useState(false);
   return (
     <svg
       viewBox="0 0 150 110"
@@ -316,9 +317,22 @@ export default function GameThumb({ game, className }: { game: Game; className?:
       <defs>
         <Pattern kind={game.art.pattern} id={pid} ink={game.art.ink} />
       </defs>
+      {/* dasar: seni SVG (sekaligus cadangan bila gambar cover gagal dimuat) */}
       <rect width="150" height="110" fill={game.art.bg} />
       <rect width="150" height="110" fill={`url(#${pid})`} />
       <Motif g={game} />
+      {/* cover resmi (mis. dari CDN Yandex Games) */}
+      {game.coverUrl && !coverErr && (
+        <image
+          href={game.coverUrl}
+          x="0"
+          y="0"
+          width="150"
+          height="110"
+          preserveAspectRatio="xMidYMid slice"
+          onError={() => setCoverErr(true)}
+        />
+      )}
     </svg>
   );
 }

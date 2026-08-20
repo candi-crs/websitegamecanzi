@@ -151,6 +151,20 @@ export const IconRook = ({ size, ...p }: P) => (
   </svg>
 );
 
+export const IconCube = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}>
+    <path d="M12 2.8 4 6.9v10.2l8 4.1 8-4.1V6.9l-8-4.1Z" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" />
+    <path d="m4 6.9 8 4.1 8-4.1M12 11v10.2" stroke="currentColor" strokeWidth="1.9" strokeLinejoin="round" />
+  </svg>
+);
+
+export const IconYandex = ({ size, ...p }: P) => (
+  <svg {...base(size)} {...p}>
+    <circle cx="12" cy="12" r="9.5" fill="currentColor" opacity="0.16" />
+    <path d="M13.9 19h-2.6v-6.1l-3.9-7.2h2.9l2.4 4.8 2.2-4.8h2.7l-3.7 7.4V19Z" fill="currentColor" />
+  </svg>
+);
+
 export const CategoryIcon = ({ id, size, ...p }: P & { id: CategoryId }) => {
   switch (id) {
     case "puzzle":
@@ -163,6 +177,8 @@ export const CategoryIcon = ({ id, size, ...p }: P & { id: CategoryId }) => {
       return <IconGhostRetro size={size} {...p} />;
     case "strategi":
       return <IconRook size={size} {...p} />;
+    case "simulasi":
+      return <IconCube size={size} {...p} />;
   }
 };
 

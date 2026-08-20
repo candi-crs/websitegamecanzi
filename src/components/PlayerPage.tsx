@@ -57,6 +57,11 @@ export default function PlayerPage({
                 <span className="rounded-full px-2 py-0.5 font-display text-[11px] text-night" style={{ background: cat.color }}>
                   {cat.label}
                 </span>
+                {game.source === "yandex" && (
+                  <span className="hidden items-center gap-1 rounded-full border border-sun/40 bg-sun/10 px-2 py-0.5 font-display text-[11px] font-bold text-sun sm:flex">
+                    via Yandex Games
+                  </span>
+                )}
                 <span className="text-muted">{formatPlays(game.plays)} main</span>
                 <span className="flex items-center gap-1 text-sun">
                   <IconStar size={12} /> {game.rating.toFixed(1)}
@@ -117,7 +122,9 @@ export default function PlayerPage({
               <p className="font-display text-lg font-bold">
                 Memuat <span className="text-sun">{game.title}</span>…
               </p>
-              <p className="text-xs font-bold text-muted">Biasa cuma butuh beberapa detik.</p>
+              <p className="text-xs font-bold text-muted">
+                {game.source === "yandex" ? "Dimuat dari server Yandex Games — biasanya cuma beberapa detik." : "Biasa cuma butuh beberapa detik."}
+              </p>
             </div>
           )}
         </div>
