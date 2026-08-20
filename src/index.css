@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #0c121e;
+  --color-deep: #101828;
+  --color-panel: #16213a;
+  --color-raise: #1c2b4a;
+  --color-line: #243350;
+  --color-snow: #f2f6fc;
+  --color-muted: #8ca0c0;
+  --color-sun: #ffc93c;
+  --color-coral: #ff6b5e;
+  --color-mint: #3ddc97;
+  --color-aqua: #54c6eb;
+  --font-display: "Fredoka", "Nunito", sans-serif;
+  --font-body: "Nunito", "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-night);
+  color: var(--color-snow);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-sun);
+  color: #1a1403;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sun);
+  outline-offset: 2px;
+}
+
+/* ---------- keyframes ---------- */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-14px) rotate(calc(var(--rot, 0deg) + 4deg));
+  }
+}
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fillBar {
+  from {
+    width: 4%;
+  }
+  to {
+    width: 100%;
+  }
+}
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.45) rotate(-8deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-12deg);
+  }
+  75% {
+    transform: rotate(12deg);
+  }
+}
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes blinkDot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ---------- helper classes ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.3, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+.ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.anim-floaty {
+  animation: floaty 7s ease-in-out infinite;
+}
+.anim-rise {
+  animation: riseIn 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.anim-pop {
+  animation: popIn 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.anim-toast {
+  animation: toastIn 0.3s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.anim-spin-slow {
+  animation: spinSlow 0.9s linear infinite;
+}
+.anim-blink {
+  animation: blinkDot 1.4s ease-in-out infinite;
+}
+
+.heart-pop {
+  animation: heartPop 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+.dice-btn:hover .dice-ico {
+  animation: wiggle 0.45s ease-in-out;
+}
+
+.progress-fill {
+  animation-name: fillBar;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+.hard-shadow {
+  box-shadow: 0 5px 0 rgba(3, 7, 15, 0.55);
+}
+.hard-shadow-sm {
+  box-shadow: 0 3px 0 rgba(3, 7, 15, 0.5);
+}
+.press:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(3, 7, 15, 0.55);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.dotgrid {
+  background-image: radial-gradient(rgba(140, 160, 192, 0.13) 1.2px, transparent 1.7px);
+  background-size: 26px 26px;
+}
+
+.kbd {
+  font-family: var(--font-display);
+  font-size: 11px;
+  line-height: 1;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: var(--color-raise);
+  border: 1px solid var(--color-line);
+  box-shadow: 0 2px 0 rgba(3, 7, 15, 0.6);
+  color: var(--color-snow);
+  white-space: nowrap;
+}

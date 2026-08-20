@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Catatan: GameCanzi adalah SPA berbasis hash-routing (#/...).
+  Sitemap ini mencantumkan URL dasar dan seluruh rute hash sebagai referensi.
+  Untuk pengindeksan maksimal oleh Google, pertimbangkan prerendering
+  (mis. vite-plugin-prerender) agar tiap rute memiliki HTML statis sendiri.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://gamecanzi.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+
+  <!-- Halaman statis -->
+  <url><loc>https://gamecanzi.com/#/blog</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://gamecanzi.com/#/tentang</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gamecanzi.com/#/privasi</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://gamecanzi.com/#/syarat</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://gamecanzi.com/#/disclaimer</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://gamecanzi.com/#/kontak</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+
+  <!-- Kategori -->
+  <url><loc>https://gamecanzi.com/#/kategori/puzzle</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamecanzi.com/#/kategori/aksi</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamecanzi.com/#/kategori/balapan</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamecanzi.com/#/kategori/retro</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamecanzi.com/#/kategori/strategi</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+
+  <!-- Game -->
+  <url><loc>https://gamecanzi.com/#/game/2048</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamecanzi.com/#/game/hextris</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gamecanzi.com/#/game/breaklock</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://gamecanzi.com/#/game/react-tetris</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gamecanzi.com/#/game/astray</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://gamecanzi.com/#/game/radius-raid</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://gamecanzi.com/#/game/free-invaders</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://gamecanzi.com/#/game/floppy-bird</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gamecanzi.com/#/game/clumsy-bird</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://gamecanzi.com/#/game/hexgl</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gamecanzi.com/#/game/t-rex-runner</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamecanzi.com/#/game/pacman-canvas</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamecanzi.com/#/game/snake-classic</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gamecanzi.com/#/game/lichess-tv</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gamecanzi.com/#/game/lichess-taktik</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+
+  <!-- Artikel blog -->
+  <url><loc>https://gamecanzi.com/#/blog/strategi-2048-tembus-ubin-legendaris</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamecanzi.com/#/blog/sejarah-t-rex-chrome-dinosaurus-paling-terkenal</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamecanzi.com/#/blog/7-game-browser-gratis-wajib-coba</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamecanzi.com/#/blog/teknik-dasar-pacman-bersihkan-labirin</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamecanzi.com/#/blog/kenapa-game-retro-tidak-pernah-mati</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamecanzi.com/#/blog/taktik-catur-dasar-untuk-pemula</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://gamecanzi.com/#/blog/cara-main-floppy-bird-skor-tinggi</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>
