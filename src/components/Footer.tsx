@@ -11,7 +11,7 @@ export default function Footer() {
           <a href="#/" className="flex items-center gap-2.5">
             <LogoMark size={32} />
             <span className="font-display text-2xl font-bold">
-              Main<span className="text-sun">Yuk!</span>
+              Game<span className="text-sun">Canzi</span>
             </span>
           </a>
           <p className="mt-4 max-w-sm text-sm font-semibold leading-relaxed text-muted">
@@ -61,7 +61,7 @@ export default function Footer() {
 
       <div className="border-t border-line/70">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-5 text-xs font-bold text-muted sm:px-6">
-          <span>© 2026 MainYuk! — dibuat untuk gamer Indonesia.</span>
+          <span>© 2026 GameCanzi — dibuat untuk gamer Indonesia.</span>
           <span>Semua game adalah karya & milik pengembangnya masing-masing.</span>
         </div>
       </div>

@@ -14,16 +14,37 @@ export default function Header({
   onRandom: () => void;
 }) {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  const lastY = useRef(0);
 
+  // header menghilang saat scroll ke bawah, muncul lagi saat scroll ke atas
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const y = window.scrollY;
+        setScrolled(y > 10);
+        if (y < 60) setHidden(false);
+        else if (y > lastY.current + 8) setHidden(true);
+        else if (y < lastY.current - 8) setHidden(false);
+        lastY.current = y;
+        ticking = false;
+      });
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // selalu tampilkan header saat pindah halaman
+  useEffect(() => {
+    setHidden(false);
+  }, [route]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -50,18 +71,18 @@ export default function Header({
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b-2 transition-all duration-300 ${
+      className={`sticky top-0 z-40 border-b-2 transition-all duration-300 ${hidden ? "-translate-y-[110%]" : "translate-y-0"} ${
         scrolled ? "border-line bg-night/95 shadow-[0_10px_30px_rgba(3,7,15,0.5)] backdrop-blur-sm" : "border-transparent bg-night/80 backdrop-blur-sm"
       }`}
     >
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 gap-y-2.5 px-4 py-3 sm:px-6">
         {/* logo */}
-        <a href="#/" className="group flex items-center gap-2.5" aria-label="MainYuk beranda">
+        <a href="#/" className="group flex items-center gap-2.5" aria-label="GameCanzi beranda">
           <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
             <LogoMark size={36} />
           </span>
           <span className="font-display text-[26px] font-bold leading-none tracking-tight">
-            Main<span className="text-sun">Yuk!</span>
+            Game<span className="text-sun">Canzi</span>
           </span>
         </a>
 

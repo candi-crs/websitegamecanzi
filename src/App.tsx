@@ -13,8 +13,8 @@ type Toast = { id: number; msg: string; kind: "fav" | "info" };
 
 export default function App() {
   const route = useHashRoute();
-  const [favs, setFavs] = useLocalStorage<string[]>("mainyuk:favs", []);
-  const [recent, setRecent] = useLocalStorage<string[]>("mainyuk:recent", []);
+  const [favs, setFavs] = useLocalStorage<string[]>("gamecanzi:favs", []);
+  const [recent, setRecent] = useLocalStorage<string[]>("gamecanzi:recent", []);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const toastId = useRef(0);
 
