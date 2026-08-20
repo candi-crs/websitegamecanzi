@@ -148,3 +148,45 @@ Game dimuat lewat `<iframe>` dari situs pengembangnya. Sebagian kecil situs mung
 mengirim header `X-Frame-Options` yang memblokir iframe di masa depan — aplikasi
 sudah menyiapkan tombol **"buka di tab baru"** di halaman pemutar sebagai cadangan,
 jadi pengalaman pengguna tetap aman.
+
+---
+
+## 🔍 SEO & Persiapan AdSense
+
+GameCanzi sudah dibekali fondasi agar mudah diterima peninjauan konten/AdSense:
+
+### Yang sudah siap dari kode
+
+- **Halaman wajib lengkap**: Tentang Kami (`#/tentang`), Kebijakan Privasi
+  (`#/privasi`), Syarat & Ketentuan (`#/syarat`), Disclaimer (`#/disclaimer`),
+  dan Kontak (`#/kontak` dengan form) — semuanya tertaut di footer.
+- **Konten blog**: 7 artikel panjang berbahasa Indonesia (tips, panduan, kisah,
+  rekomendasi) dengan penulis, tanggal, dan estimasi waktu baca — fokus satu
+  niche: gaming. Tambah artikel baru cukup dengan menambah entri di
+  `src/data/articles.ts`.
+- **Internal linking**: setiap artikel menautkan ke game terkait, footer menautkan
+  kategori + artikel + game terpopuler.
+- **Meta SEO**: `title`, `description`, Open Graph, dan `theme-color` di
+  `index.html`.
+- **`public/robots.txt`** dan **`public/sitemap.xml`** (memuat seluruh rute) —
+  otomatis ikut ter-build ke `dist/`.
+
+### Langkah setelah deploy
+
+1. **Daftarkan domain ke Google Search Console** → *Settings → Sitemaps* →
+   masukkan `sitemap.xml`.
+2. **Minta pengindeksan manual** untuk URL-URL penting (beranda, tiap artikel,
+   Tentang, Privasi, Kontak).
+3. **Verifikasi kepemilikan domain** bila memakai subdomain gratis
+   (Netlify/Vercel) — beberapa program iklan mensyaratkan domain sendiri.
+4. Saat mendaftar AdSense, **pasang kode iklan** persis sebelum `</head>` di
+   `index.html`.
+5. **Catatan teknis penting**: karena situs memakai hash-routing, Google hanya
+   melihat satu halaman HTML. Untuk pengindeksan maksimal (dan peluang AdSense
+   yang lebih baik), pertimbangkan:
+   - **Prerendering** — mis. `vite-plugin-prerender` atau `vite-plugin-ssg`, agar
+     setiap rute menghasilkan HTML statis sendiri; **atau**
+   - migrasi routing dari hash ke `BrowserRouter` (perlu rewrite/redirect
+     di hosting: `_redirects` di Netlify, `vercel.json` di Vercel).
+6. Terus tambah artikel berkualitas 800+ kata secara konsisten (3–5 per minggu)
+   dan pantau indeksasi di Search Console.

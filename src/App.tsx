@@ -7,6 +7,9 @@ import Footer from "./components/Footer";
 import HomePage from "./components/HomePage";
 import GridPage from "./components/GridPage";
 import PlayerPage from "./components/PlayerPage";
+import BlogPage from "./components/BlogPage";
+import ArticlePage from "./components/ArticlePage";
+import { AboutPage, ContactPage, DisclaimerPage, PrivacyPage, TermsPage } from "./components/LegalPages";
 import { IconArrowLeft, IconDice, IconHeart, IconSparkle } from "./components/Icons";
 
 type Toast = { id: number; msg: string; kind: "fav" | "info" };
@@ -86,6 +89,20 @@ export default function App() {
 
         {route.name === "cat" && <GridPage mode="cat" cat={route.cat} favs={favs} onToggleFav={toggleFav} />}
         {route.name === "favs" && <GridPage mode="favs" favs={favs} onToggleFav={toggleFav} />}
+        {route.name === "blog" && <BlogPage onRandom={randomGame} />}
+        {route.name === "post" && <ArticlePage slug={route.slug} onToast={toast} />}
+        {route.name === "page" &&
+          (route.page === "tentang" ? (
+            <AboutPage />
+          ) : route.page === "privasi" ? (
+            <PrivacyPage />
+          ) : route.page === "syarat" ? (
+            <TermsPage />
+          ) : route.page === "disclaimer" ? (
+            <DisclaimerPage />
+          ) : (
+            <ContactPage onToast={toast} />
+          ))}
       </main>
 
       <Footer />

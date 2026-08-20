@@ -156,6 +156,14 @@ export default function Header({
             Beranda
           </a>
           <a
+            href="#/blog"
+            className={`rounded-full px-3.5 py-2 font-display text-sm font-semibold transition-colors ${
+              route.name === "blog" || route.name === "post" ? "bg-raise text-sun" : "text-snow/80 hover:bg-panel hover:text-snow"
+            }`}
+          >
+            Blog
+          </a>
+          <a
             href="#/favorit"
             className={`relative flex items-center gap-1.5 rounded-full px-3.5 py-2 font-display text-sm font-semibold transition-colors ${
               active("favs") ? "bg-raise text-coral" : "text-snow/80 hover:bg-panel hover:text-snow"

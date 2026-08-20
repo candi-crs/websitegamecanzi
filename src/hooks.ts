@@ -21,11 +21,18 @@ export function useLocalStorage<T>(key: string, initial: T) {
   return [value, setValue] as const;
 }
 
+export type LegalPageId = "tentang" | "privasi" | "syarat" | "disclaimer" | "kontak";
+
 export type Route =
   | { name: "home" }
   | { name: "game"; slug: string }
   | { name: "cat"; cat: string }
-  | { name: "favs" };
+  | { name: "favs" }
+  | { name: "blog" }
+  | { name: "post"; slug: string }
+  | { name: "page"; page: LegalPageId };
+
+const LEGAL: LegalPageId[] = ["tentang", "privasi", "syarat", "disclaimer", "kontak"];
 
 export function parseHash(): Route {
   const h = window.location.hash.replace(/^#\/?/, "");
@@ -33,6 +40,9 @@ export function parseHash(): Route {
   if (a === "game" && b) return { name: "game", slug: b };
   if (a === "kategori" && b) return { name: "cat", cat: b };
   if (a === "favorit") return { name: "favs" };
+  if (a === "blog" && b) return { name: "post", slug: b };
+  if (a === "blog") return { name: "blog" };
+  if (LEGAL.includes(a as LegalPageId)) return { name: "page", page: a as LegalPageId };
   return { name: "home" };
 }
 

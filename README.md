@@ -13,6 +13,13 @@ tanpa unduh, tanpa instal, tanpa daftar.
 - **Tombol Acak 🎲** — biar dadu yang memilihkan game.
 - **Favorit & riwayat "Baru Dimainkan"** — tersimpan otomatis di `localStorage`.
 - **Halaman kategori**: Puzzle, Aksi, Balapan, Retro, Strategi.
+- **Blog gaming** — 7 artikel panjang berbahasa Indonesia (tips, panduan, kisah, rekomendasi)
+  dengan penulis, tanggal, estimasi baca, internal link ke game terkait, dan navigasi
+  artikel sebelum/berikutnya.
+- **Halaman wajib lengkap**: Tentang Kami, Kebijakan Privasi, Syarat & Ketentuan,
+  Disclaimer, dan Kontak (form + email) — siap untuk tinjauan AdSense.
+- **SEO dasar**: meta description, Open Graph, `robots.txt`, dan `sitemap.xml`
+  yang memuat seluruh rute game, kategori, artikel, dan halaman legal.
 - **Header pintar** — menghilang saat scroll ke bawah, muncul lagi saat scroll ke atas.
 - Routing berbasis hash (`#/game/2048`) → tombol back browser berfungsi, dan **tidak perlu
   konfigurasi rewrite/redirect** di hosting mana pun.
@@ -58,9 +65,15 @@ src/
     ├── GameThumb.tsx        # thumbnail SVG custom tiap game
     ├── PlayerPage.tsx       # pemutar game (iframe + detail + serupa)
     ├── GridPage.tsx         # halaman kategori & favorit
+    ├── BlogPage.tsx         # daftar artikel + filter kategori
+    ├── ArticlePage.tsx      # pembaca artikel + game terkait
+    ├── LegalPages.tsx       # Tentang, Privasi, Syarat, Disclaimer, Kontak
     └── ...                  # Footer, Ambient, Reveal, Icons
+public/
+├── robots.txt               # izin crawler + lokasi sitemap
+└── sitemap.xml              # seluruh rute (game, artikel, halaman legal)
 docs/
-└── DEPLOY.md                # panduan deploy lengkap
+└── DEPLOY.md                # panduan deploy + checklist SEO/AdSense
 ```
 
 ## 🌐 Deploy

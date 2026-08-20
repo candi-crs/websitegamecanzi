@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from "react";
+import { ARTICLES, type Article } from "../data/articles";
 import { CATEGORIES, GAMES, catById, sortByPlays, type CategoryId, type Game } from "../data/games";
 import Billboard from "./Billboard";
 import Ticker from "./Ticker";
@@ -109,6 +110,31 @@ export default function HomePage({
         </div>
       </section>
 
+      {/* artikel blog */}
+      <section className="mt-14">
+        <Reveal>
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="font-display text-sm font-bold uppercase tracking-[0.2em] text-coral">Blog GameCanzi</p>
+              <h2 className="mt-1 font-display text-3xl font-bold tracking-tight sm:text-4xl">Tips & Panduan Gaming</h2>
+            </div>
+            <a
+              href="#/blog"
+              className="press hard-shadow-sm shrink-0 rounded-full border-2 border-line bg-panel px-4 py-2 font-display text-sm font-bold transition-colors hover:border-coral hover:text-coral"
+            >
+              Semua Artikel →
+            </a>
+          </div>
+        </Reveal>
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          {ARTICLES.slice(0, 3).map((a, i) => (
+            <Reveal key={a.slug} delay={i * 90}>
+              <ArticleCard a={a} />
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       {/* strip statistik */}
       <Reveal className="mt-14">
         <div className="flex flex-wrap items-center gap-x-12 gap-y-6 rounded-[26px] border-2 border-dashed border-line bg-deep/70 px-7 py-7 sm:px-10">
@@ -154,6 +180,44 @@ function FilterChip({
       {label}
       <span className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold ${active ? "bg-night/20" : "bg-raise text-muted"}`}>{count}</span>
     </button>
+  );
+}
+
+const articleColor: Record<Article["cat"], string> = {
+  Tips: "#FFC93C",
+  Panduan: "#54C6EB",
+  Kisah: "#F0A8FF",
+  Rekomendasi: "#3DDC97",
+};
+
+function ArticleCard({ a }: { a: Article }) {
+  return (
+    <a
+      href={`#/blog/${a.slug}`}
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border-2 border-line bg-panel transition-all duration-300 hover:-translate-y-1.5 hover:border-coral/60"
+    >
+      <div className="relative h-36 overflow-hidden">
+        <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-110">
+          <GameThumb game={{ title: a.title, art: a.art } as Game} />
+        </div>
+        <span
+          className="absolute left-3 top-3 rounded-full px-2.5 py-0.5 font-display text-[11px] font-bold text-night"
+          style={{ background: articleColor[a.cat] }}
+        >
+          {a.cat}
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col gap-2 p-5">
+        <p className="text-[11px] font-bold text-muted">
+          {a.date} · {a.readMin} mnt baca
+        </p>
+        <h3 className="font-display text-lg font-bold leading-snug transition-colors group-hover:text-coral">{a.title}</h3>
+        <p className="line-clamp-3 text-sm font-medium leading-relaxed text-snow/70">{a.excerpt}</p>
+        <p className="mt-auto pt-2 text-xs font-bold text-muted">
+          Oleh <span className="text-snow/85">{a.author}</span>
+        </p>
+      </div>
+    </a>
   );
 }
 
