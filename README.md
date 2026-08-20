@@ -50,6 +50,9 @@ npm run build
 
 # 4. (opsional) pemeriksaan tipe
 npm run typecheck
+
+# 5. (opsional) zip semuanya → gamecanzi-dist.zip + gamecanzi-sumber.zip
+node scripts/zip.mjs
 ```
 
 ## 📁 Struktur Proyek
@@ -74,6 +77,8 @@ src/
 public/
 ├── robots.txt               # izin crawler + lokasi sitemap
 └── sitemap.xml              # seluruh rute (game, artikel, halaman legal)
+scripts/
+└── zip.mjs                  # pembuat arsip .zip (dist + seluruh sumber)
 docs/
 └── DEPLOY.md                # panduan deploy + checklist SEO/AdSense
 ```

@@ -25,6 +25,36 @@ npx serve dist        # atau: npx http-server dist
 
 ---
 
+## 📦 Membuat file ZIP (semuanya di-zip)
+
+Butuh **satu file .zip** untuk diunggah (Netlify Drop, cPanel, kirim ke tim, dsb.)?
+Cukup jalankan:
+
+```bash
+npm run build
+node scripts/zip.mjs
+```
+
+Skrip menghasilkan dua file di folder utama proyek:
+
+| File | Isi | Kapan dipakai |
+| --- | --- | --- |
+| `gamecanzi-dist.zip` | Hasil build (siap online) | Unggah ke Netlify Drop, cPanel, atau hosting statis apa pun |
+| `gamecanzi-sumber.zip` | Seluruh kode sumber (tanpa `node_modules` & `dist`) | Cadangan, pindah komputer, atau serah terima proyek |
+
+Cara pakai di tiap hosting:
+
+- **Netlify Drop** — seret folder `dist/` langsung (Netlify Drop menerima folder,
+  bukan zip).
+- **cPanel / shared hosting** — unggah `gamecanzi-dist.zip` ke `public_html/`,
+  lalu **Extract** dari File Manager.
+- **Kirim ke orang lain / backup** — `gamecanzi-sumber.zip` berisi semua yang
+  dibutuhkan untuk membangun ulang situs dari nol (`npm install && npm run build`).
+
+Tidak perlu konfigurasi tambahan di hosting mana pun karena routing memakai hash.
+
+---
+
 ## 1. Netlify (paling gampang, ±2 menit)
 
 ### Cara A — drag & drop (tanpa akun Git)
